@@ -34,6 +34,10 @@ jobs:
       - run: bash scripts/harness/check-rules.sh
       - run: bash scripts/harness/check-tokens.sh
       - run: bash scripts/harness/check-map.sh
+      # 이 워크플로가 하네스 검사·시험을 다 부르는지(CI 를 옮길 때 빠지지 않게, keel #121)
+      - run: bash scripts/harness/check-ci.sh
+      # 경고만(실패시키지 않음): 문서가 전환을 따라오는지·실수 기록이 멈췄는지(keel #108·#110). 전체 이력이 필요하다
+      - run: git fetch --unshallow --quiet || true; bash scripts/harness/check-drift.sh
       - run: for t in scripts/harness/tests/*.test.sh; do bash "$t" || exit 1; done
       # 화면의 순수 계산(설정 합치기·목적지 판정·타격 세기)
       - run: node --test test/*.test.js
