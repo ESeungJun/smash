@@ -18,6 +18,8 @@
 | 1 | 파일을 옮기고 기록하는 판단(규칙·목적지·보호·기록)은 Rust(`src-tauri/src/`) 한 곳에 두고, 화면은 결과만 그린다 | 설계서 전체 아키텍처 | 글 | | 화면 쪽 순수 계산은 `test/logic.test.js`, Rust 는 `cargo test`(`npm test` 가 둘 다 돈다). 남은 이중 구현은 #3 |
 | 2 | 색은 디자인 토큰으로만 쓴다(하드코딩 금지) | design-system 4절 | `scripts/harness/check-tokens.sh` | `scripts/harness/tests/check-tokens.test.sh` | 토큰 원본·기준선은 `scripts/harness/tokens.allow`(기존 위반은 `check-tokens.sh --baseline` 으로 옮김). 기존 CSS 3개는 기준선(2026-11-25, #10). 화면 색은 `:root` 변수로 쓴다 |
 | 3 | 기능 지도의 코드·확인 스크립트·시나리오가 실제로 있다 | qa-check | `scripts/harness/check-map.sh` | `scripts/harness/tests/check-map.test.sh` | 지도는 `docs/기능지도.md`, 확인 스크립트는 `scripts/verify/` |
+| 4 | 문서가 코드 전환을 따라오고, 실수 기록이 멈추지 않는다(경고) | keel #108·#110 | `scripts/harness/check-drift.sh` | `scripts/harness/tests/check-drift.test.sh` | 문서를 고친 뒤 새 폴더, 규칙표 뒤 fix 커밋 10개 초과, 같은 범위 fix 3번을 알림. 관계없는 폴더는 `scripts/harness/drift.ignore`. review-all 이 리뷰 시작 때 돌림 |
+| 5 | CI 자리가 하네스 검사·시험을 다 부른다 | keel #121 | `scripts/harness/check-ci.sh` | `scripts/harness/tests/check-ci.test.sh` | CI 자리는 `.github/workflows/build.yml` 의 test 작업. 검사를 더하거나 CI 를 옮기면 같은 PR 에서 고친다 |
 
 ## 실수 기록
 
